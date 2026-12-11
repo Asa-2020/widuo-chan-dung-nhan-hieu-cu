@@ -477,7 +477,7 @@ function intro(){
   const L=S.mode?steps():null,has=S.mode&&(S.i>0||S.fin);
   return `<div class="enter intro">${LOTUS}<h1>Chân dung nhân hiệu cũ</h1>
   <p class="sub">Mỗi lần một câu. Chạm là chọn, hoặc nói thay gõ.</p>
-  <div class="field"><label for="nm">Tên gọi</label><div class="mw"><input id="nm" class="inp" maxlength="40" data-bind="name" value="${esc(S.name)}" placeholder="Ví dụ: Ánh">${MIC}</div></div>
+  <div class="field"><label for="nm">Tên gọi</label><div class="mw"><input id="nm" class="inp" maxlength="40" data-bind="name" value="${esc(S.name)}" placeholder="Ví dụ: An Lam">${MIC}</div></div>
   <div class="field"><label>Giới tính</label><div class="chips gen">${['Nữ','Nam'].map(v=>chip(v,S.gender===v,'gender',{v})).join('')}</div></div>
   ${has&&U.pend?`<div class="hintbox">Chọn lại sẽ xóa câu trả lời đang có. Làm lại với ${U.pend==='deep'?'BẢN ĐÀO SÂU':'BẢN KHƠI NHẸ'}? <button type="button" class="link" data-act="okmode">Làm lại</button> <button type="button" class="link" data-act="nomode">Giữ lại</button></div>`:''}
   <div class="modes"><button type="button" class="mode" data-act="mode" data-v="light">${badge("leaf")}<b>BẢN KHƠI NHẸ · khoảng 10 phút</b><span>Nhìn lại cách mình nói, làm và phản ứng</span></button>
