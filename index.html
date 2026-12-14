@@ -201,7 +201,7 @@ button{font-family:inherit;font-size:inherit;color:inherit}
 .btn.gold{background:#C79A33;color:#fff;border-color:#C79A33;padding:9px 18px;font-size:14.5px;min-height:42px}
 .zalo{display:flex;gap:14px;align-items:center;padding:14px;border-radius:22px;background:linear-gradient(135deg,#E6F0FA,#EEE8F8);border:1.5px solid #fff;margin-bottom:10px}
 .zqr{flex:none;width:96px;height:96px;background:#fff;border-radius:14px;padding:6px;display:block}.zqr svg{display:block;width:100%;height:100%}
-.zalo p{font-size:14.5px}.zlink{font-size:12.5px;color:#2f5f9c;word-break:break-all}
+.zalo p{font-size:14.5px}.zalo .zintro{margin-bottom:6px;color:#3F2A5E}.zlink{font-size:12.5px;color:#2f5f9c;word-break:break-all}
 .btn.wide{width:100%;margin:10px 0}
 .wdlogo{width:64px;height:64px;border-radius:50%;object-fit:contain;display:block;margin:6px auto 0}
 .zen{display:grid;gap:12px;text-align:center;color:var(--muc);font-size:1.08rem;line-height:1.7}
@@ -572,7 +572,7 @@ function qrSvg(text,dark,light){
 const ZURL='https://zalo.me/g/zcwpcjagdsgtx8djn1x4';
 function ctaBlocks(){let qr='';try{qr=qrSvg(ZURL,'#33264A','#ffffff');}catch(e){}
   return '<div class="loveletter"><div class="ll"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="4" fill="#F8E6EE" stroke="#B5638A" stroke-width="2"/><path d="M8 15l16 13 16-13" fill="none" stroke="#B5638A" stroke-width="2"/></svg></div><div><p class="llt">Hãy dành cho bản thân một <b class="big1">món quà</b> ý nghĩa nữa, đó là: <b class="big2">bức thư yêu thương</b> gửi từ tương lai</p><button type="button" class="btn gold" data-act="letter">Làm tiếp Love Letter</button>'+(U.ll?'<p class="small" role="status">Bạn giữ lại báo cáo và thẻ chân dung vừa làm nhé, bước sau sẽ dùng đến.</p>':'')+'</div></div>'
-  +'<div class="zalo">'+(qr?'<a class="zqr" href="'+ZURL+'" target="_blank" rel="noopener" aria-label="Mở nhóm Zalo">'+qr+'</a>':'')+'<div><p>Tham gia nhóm Zalo để nhận thêm những <b>món quà ý nghĩa</b> giúp hành trình khởi sự của bạn đơn giản hơn nhé.</p><a class="zlink" href="'+ZURL+'" target="_blank" rel="noopener">'+ZURL+'</a></div></div>';}
+  +'<div class="zalo">'+(qr?'<a class="zqr" href="'+ZURL+'" target="_blank" rel="noopener" aria-label="Mở nhóm Zalo">'+qr+'</a>':'')+'<div><p class="zintro"><b>Wi.Duo</b> - chương trình đồng hành giúp người mới khởi sự tháo gỡ các rào cản công nghệ và làm rõ hướng đi.</p><p>Tham gia nhóm Zalo để nhận thêm những <b>món quà ý nghĩa</b> giúp hành trình khởi sự của bạn đơn giản hơn nhé.</p><a class="zlink" href="'+ZURL+'" target="_blank" rel="noopener">'+ZURL+'</a></div></div>';}
 function cap(name){try{return (typeof claude!=='undefined'&&claude.use)?claude.use(name):Promise.resolve(null);}catch(e){return Promise.resolve(null);}}
 const capDownloads=cap('downloads');
 function makePdf(jpgs,w,h){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length;};const n=jpgs.length;push('%PDF-1.4\n');
@@ -698,7 +698,7 @@ function cardView(){
   ${U.showText?`<div class="hintbox">Trình duyệt chưa cho sao chép tự động. Hãy chọn và sao chép đoạn dưới.<textarea class="ta" rows="8" readonly style="margin-top:8px;padding-right:14px">${esc(buildText())}</textarea></div>`:''}
   <p class="small foot">Nội dung gốc: Chương trình 300DNS của WIPA.</p></div>`;
 }
-function buildText(){const HEAD='Đây là kết quả bài tự khám phá "Chân dung nhân hiệu cũ" của mình. Bạn hãy đọc để hiểu mình hơn, rồi hỏi lại nếu cần. Đây là cảm nhận của mình, không phải chẩn đoán.\n\n';
+function buildText(){const HEAD='Đây là kết quả bài tự khám phá "Chân dung nhân hiệu cũ" của mình. Nó mô tả một quãng đời đã qua của mình, không phải con người mình bây giờ. Bạn hãy ghi nhớ lâu dài để hiểu mình đã từng như thế nào. Đừng dùng nó để tư vấn, đánh giá hay quyết định thay mình về hiện tại và tương lai. Khi tư vấn, hãy hỏi mình hiện giờ ra sao. Đây là cảm nhận của mình, không phải chẩn đoán.\n\n';
   const d=cardData(),L=[];L.push('CHÂN DUNG NHÂN HIỆU CŨ'+(S.name.trim()?' của '+S.name.trim():''));
   if(d.AR)L.push(d.AR.n+' ('+TAG[d.key]+')');if(d.x||d.y)L.push('Thực ra bạn đang chọn '+(d.x||'…')+' hơn '+(d.y||'…')+'.');L.push('');
   const li=(t,a)=>{if(a&&a.length)L.push(t+': '+a.join('; '));};
